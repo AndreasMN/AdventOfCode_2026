@@ -6,11 +6,9 @@ def read_input() -> str:
     with open(Path(__file__).parent / "input.txt") as file:
         return file.read()
 
-
 class Two:
     def __init__(self):
         self.program = [i for i in read_input()]
-        pass
 
     def part_one(self, program: list[str]):
         robot = Robot(program)
@@ -24,9 +22,6 @@ class Two:
         counted_instructions = robot.count_instructions()
         new_program = robot.rearrange_program(counted_instructions)
         return self.part_one(new_program)
-
-
-
 
 if __name__ == "__main__":
     two = Two()

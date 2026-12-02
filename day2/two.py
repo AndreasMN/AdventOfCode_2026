@@ -1,5 +1,5 @@
 
-
+from day2.objects import Robot
 from pathlib import Path
 
 def read_input() -> str:
@@ -9,18 +9,27 @@ def read_input() -> str:
 
 class Two:
     def __init__(self):
-        self.program = read_input()
+        self.program = [i for i in read_input()]
+        pass
 
-    def part_one(self):
-        from objects import Robot
-
-        robot = Robot()
+    def part_one(self, program: list[str]):
+        robot = Robot(program)
         total_dist = 0
-        for instruction in self.program:
+        for instruction in program:
             total_dist += robot.travel(instruction)
         return total_dist
 
+    def part_two(self):
+        robot = Robot(self.program)
+        counted_instructions = robot.count_instructions()
+        new_program = robot.rearrange_program(counted_instructions)
+        return self.part_one(new_program)
+
+
+
+
 if __name__ == "__main__":
     two = Two()
-    
-    print(two.part_one())
+
+    print(two.part_one(two.program))
+    print(two.part_two())

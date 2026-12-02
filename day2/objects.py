@@ -1,3 +1,5 @@
+from collections import Counter
+
 
 class InstructionPattern:
     def __init__(self):
@@ -26,9 +28,23 @@ class InstructionPattern:
         pass
 
 class Robot:
-    def __init__(self):
+    def __init__(self, program: list[str]):
         self.instruction_pattern = InstructionPattern()
-        self.pos = "r"
+        self.program = program
+
+    def count_instructions(self) -> dict[str, int]:
+        """Returns a list of pairs with (instruction, Count) where first object is the least used id and the last is the most used ID"""
+        counts = Counter(self.program)
+        return counts
+
+    def rearrange_program(self, counted_instructions: dict[str, int]) -> list[str]:
+        new_instructions  = "r" * counted_instructions.get("r", 0)
+        new_instructions += "v" * counted_instructions.get("v", 0)
+        new_instructions += "b" * counted_instructions.get("b", 0)
+        new_instructions += "g" * counted_instructions.get("g", 0)
+        new_instructions += "y" * counted_instructions.get("y", 0)
+        new_instructions += "o" * counted_instructions.get("o", 0)
+        return [i for i in new_instructions]
 
     def travel(self, instruction: str):
         distance = self.instruction_pattern.get_distance(instruction)

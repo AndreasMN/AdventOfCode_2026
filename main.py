@@ -21,6 +21,15 @@ def day_2():
     from day2.two import Two
     two = Two()
 
+    @log_execution
+    def part_one():
+        return two.part_one(two.program)
+
+    @log_execution
+    def part_two():
+        return two.part_two()
+    
+    return (part_one(), part_two())
 
 if __name__ == "__main__":
-    #day_1()
+    day_2()

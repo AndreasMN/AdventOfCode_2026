@@ -12,6 +12,6 @@ def log_execution(func: Callable[P, R]) -> Callable[P, R]:
         start = time.perf_counter()
         result = func(*args, **kwargs)
         elapsed = time.perf_counter() - start
-        print(f"{func.__name__} took {elapsed:.6f}s and returned: {result!r}")
+        print(f"    - {func.__name__}: {elapsed:.6f}s and returned: {result!r}")
         return result
     return wrapper

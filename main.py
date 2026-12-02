@@ -1,13 +1,26 @@
 from timers import log_execution
 
-@log_execution
-def day_1():
-    from day1 import one
-    part_one = one.part_one()
-    part_two = one.part_two()
 
-    return (part_one, part_two)
+def day_1():
+    print("Day One:")
+    from day1.one import One
+    one = One()
+
+    @log_execution
+    def part_one():
+        return one.part_one()
+
+    @log_execution
+    def part_two():
+        return one.part_two()
+
+    return (part_one(), part_two())
+
+def day_2():
+    print("Day two:")
+    from day2.two import Two
+    two = Two()
 
 
 if __name__ == "__main__":
-    day_1()
+    #day_1()

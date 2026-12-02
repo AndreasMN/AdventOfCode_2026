@@ -18,24 +18,24 @@ def sorted_list_of_pairs(ids: list[int]) -> list[tuple[int, int]]:
     #: Sort by value
     return sorted(id_counter.items(), key=lambda item: item[1])
 
+class One:
+    def part_one(self):
+        ids = [int(i) for i in read_input().split("\n")]
+        pairs = sorted_list_of_pairs(ids)
 
-def part_one():
-    ids = [int(i) for i in read_input().split("\n")]
-    pairs = sorted_list_of_pairs(ids)
+        #: return final product of IDs
+        id_product = math.prod([id for id, _ in pairs[-3:]])
+        return id_product
 
-    #: return final product of IDs
-    id_product = math.prod([id for id, _ in pairs[-3:]])
-    return id_product
+    def part_two(self):
+        ids = [int(i) for i in read_input().split("\n")]
+        pairs = sorted_list_of_pairs(ids)
 
-def part_two():
-    ids = [int(i) for i in read_input().split("\n")]
-    pairs = sorted_list_of_pairs(ids)
-
-    #: return final product of IDs
-    id_product = math.prod([id for id, _ in pairs[:3]])
-    return id_product
-
+        #: return final product of IDs
+        id_product = math.prod([id for id, _ in pairs[:3]])
+        return id_product
 
 if __name__ == "__main__":
-    print(part_one())
-    print(part_two())
+    one = One()
+    print(one.part_one())
+    print(one.part_two())

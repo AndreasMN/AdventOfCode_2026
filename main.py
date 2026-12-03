@@ -36,19 +36,19 @@ def day_2():
 ##############: DAY 3 :#######################
 def day_3():
     print("Day three:")
-    from day2.two import Two
-    two = Two()
+    from day3.three import Three   
+    three = Three()
 
     @log_execution
     def part_one():
-        return two.part_one(two.program)
+        return three.part_one()
 
     @log_execution
     def part_two():
-        return two.part_two()
+        return three.part_two()
     
     return (part_one(), part_two())
 
 
 if __name__ == "__main__":
-    day_2()
+    day_3()

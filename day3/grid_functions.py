@@ -1,25 +1,46 @@
 
 
-class Point:
-    def __init__(self, x, y, value):
-        self.x = x
-        self.y = y
-        self.value = value
-        self.pos = (x,y)
-
+from collections import defaultdict
 
 class Grid:
-    def __init__(self, grid: dict[tuple[int, int], Point]):
-        self.__grid = grid
+    def __init__(self, grid: str):
+        """Create grid object from raw input str"""
+        rows = grid.split("\n")
+        self.__grid: dict[tuple[int, int], int] = defaultdict(int)
+
+        for r, row in enumerate(rows):
+            for c, col in enumerate(row):
+                self.__grid[(r,c)] = 0 if col == "." else 1
 
     def get_value(self, pos: tuple[int, int]) -> int | None:
-        try:
-            return self.__grid[pos[0]][pos[1]]
-        except:
-            return None
+        return self.__grid.get(pos, 0)
 
     def get_all_posistions(self):
-        return [i for row in self.__grid for i in row]
+        return self.__grid.keys()
+
+def count_rotatedsquares(grid: Grid) -> int:
+    tree_positions = [pos for pos in grid.get_all_posistions() if grid.get_value(pos) == 1]
+    tree_set = set(tree_positions)
+    directed_matches = 0
+
+    for x1, y1 in tree_positions:
+        for x2, y2 in tree_positions:
+            if (x1, y1) == (x2, y2):
+                continue
+
+            #: Delta vectors for rotating 90 degrees.
+            dx = x2 - x1
+            dy = y2 - y1
+
+            #: find the two missing points in the square.
+            p3 = (x2 - dy, y2 + dx)
+            p4 = (x1 - dy, y1 + dx)
+
+            if p3 in tree_set and p4 in tree_set:
+                directed_matches += 1
+
+    #: STD of matches as there is always 4 squares (all the way around) in the rotation.
+    return directed_matches // 4
 
 def count_squares_from_bottom_right(grid: Grid, bottom_right_point: tuple[int, int]) -> int:
     x, y = bottom_right_point
@@ -37,7 +58,7 @@ def count_squares_from_bottom_right(grid: Grid, bottom_right_point: tuple[int, i
         bottom_left = (x - shortest_side + i, y)
 
         points = [top_left, top_right, bottom_left, bottom_right_point]
-        value_sum = sum([grid.get_value(point) for point in points if not point is None])
+        value_sum = sum([grid.get_value(point) for point in points])
         if value_sum == 4:
             squares += 1
     return squares

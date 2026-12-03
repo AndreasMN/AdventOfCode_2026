@@ -1,26 +1,25 @@
 from pathlib import Path
-from grid_functions import Grid, count_squares_from_bottom_right
+from day3    import grid_functions
 
 def read_input() -> str:
     with open(Path(__file__).parent / "input.txt") as file:
         return file.read()
 
-
-
 class Three:
     def __init__(self):
-        self.grid = [
-            [0 if col == "." else 1 for col in row]
-            for row in read_input().split("\n")
-        ]
+        self.grid = grid_functions.Grid(read_input())
 
     def part_one(self):
-        grid = Grid(self.grid)
-        all_pos = grid.get_all_posistions()
+        all_pos = self.grid.get_all_posistions()
+        squares = 0
         for pos in all_pos:
-            squares = count_squares_from_bottom_right(grid, pos)
-            pass
+            squares += grid_functions.count_squares_from_bottom_right(self.grid, pos)
+        return squares
+
+    def part_two(self):
+        return grid_functions.count_rotatedsquares(self.grid)
 
 if __name__ == "__main__":
     t = Three()
-    t.part_one()
+    print(t.part_one())
+    print(t.part_two())
